@@ -1,0 +1,218 @@
+name: Cloud Video Render
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Optional project directory path relative to repo root (defaults to most recently modified project)"
+        required: false
+        default: ""
+        type: string
+  push:
+    branches:
+      - main
+    paths:
+      - "**/timeline.json"
+      - "**/scenes.js"
+      - "**/beats.json"
+      - "!skills/**"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Install Python dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install --no-cache-dir numpy pillow requests playwright faster-whisper torch yt-dlp
+
+      - name: Install Playwright Chromium
+        run: |
+          python3 -m playwright install chromium
+          python3 -m playwright install-deps chromium
+
+      - name: Detect most recently modified project folder
+        id: detect
+        env:
+          PROJECT_INPUT: ${{ github.event.inputs.project }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          SKIP_DIRS = {
+              ".git",
+              ".github",
+              ".agents",
+              "skills",
+              "tests",
+              "docs",
+              "assets",
+              "node_modules",
+              "__pycache__",
+              ".cache",
+              "temp",
+              "out",
+          }
+
+          repo_root = Path.cwd().resolve()
+          project_input = (os.environ.get("PROJECT_INPUT") or "").strip()
+
+          def git_commit_ts(rel_dir: str) -> int:
+              res = subprocess.run(
+                  ["git", "log", "-1", "--format=%ct", "--", rel_dir],
+                  cwd=repo_root,
+                  capture_output=True,
+                  text=True,
+              )
+              out = res.stdout.strip()
+              if res.returncode == 0 and out.isdigit():
+                  return int(out)
+              return 0
+
+          def max_file_mtime(folder: Path) -> float:
+              latest = 0.0
+              for cur, dirnames, filenames in os.walk(folder):
+                  dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
+                  for fname in filenames:
+                      fpath = Path(cur) / fname
+                      try:
+                          mtime = fpath.stat().st_mtime
+                      except OSError:
+                          continue
+                      if mtime > latest:
+                          latest = mtime
+              return latest
+
+          def sanitize_name(name: str) -> str:
+              cleaned = re.sub(r"[^A-Za-z0-9._-]+", "-", name.strip()).strip("-.")
+              return cleaned or "video"
+
+          if project_input:
+              target = (repo_root / project_input).resolve()
+              if not target.is_dir():
+                  print(f"::error::Requested project directory does not exist: {project_input}", file=sys.stderr)
+                  sys.exit(1)
+              if not (target / "timeline.json").is_file():
+                  print(f"::error::Requested project directory is missing timeline.json: {project_input}", file=sys.stderr)
+                  sys.exit(1)
+              selected = target.relative_to(repo_root).as_posix()
+              selected_name = target.name
+          else:
+              with_both = []
+              with_timeline = []
+              missing_timeline = []
+
+              for cur, dirnames, filenames in os.walk(repo_root):
+                  dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
+                  cur_path = Path(cur)
+                  if cur_path == repo_root:
+                      continue
+                  fset = set(filenames)
+                  rel = cur_path.relative_to(repo_root).as_posix()
+                  has_timeline = "timeline.json" in fset
+                  has_scenes = "scenes.js" in fset
+                  has_beats = "beats.json" in fset
+                  if has_timeline and has_scenes:
+                      with_both.append(rel)
+                  elif has_timeline:
+                      with_timeline.append(rel)
+                  elif has_beats or has_scenes:
+                      missing_timeline.append(rel)
+
+              candidates = with_both if with_both else with_timeline
+              if not candidates:
+                  msg = "No project directory with timeline.json was found."
+                  if missing_timeline:
+                      msg += " Directories with beats.json/scenes.js but missing timeline.json: " + ", ".join(missing_timeline)
+                  print(f"::error::{msg}", file=sys.stderr)
+                  sys.exit(1)
+
+              ranked = sorted(
+                  candidates,
+                  key=lambda rel: (git_commit_ts(rel), max_file_mtime(repo_root / rel)),
+                  reverse=True,
+              )
+              print("Candidate project folders (ranked most recent first):")
+              for rel in ranked:
+                  ts = git_commit_ts(rel)
+                  mt = max_file_mtime(repo_root / rel)
+                  print(f"  - {rel} (git_ts={ts}, mtime={mt:.0f})")
+
+              selected = ranked[0]
+              selected_name = Path(selected).name
+
+          artifact_name = f"render-{sanitize_name(selected_name)}"
+          print(f"Selected project: {selected}")
+          print(f"Artifact name: {artifact_name}")
+
+          github_output = os.environ["GITHUB_OUTPUT"]
+          with open(github_output, "a", encoding="utf-8") as fh:
+              fh.write(f"project={selected}\n")
+              fh.write(f"artifact_name={artifact_name}\n")
+          PY
+
+      - name: Render video
+        env:
+          PROJECT_DIR: ${{ steps.detect.outputs.project }}
+        run: python3 skills/kinetic-story-director/scripts/render_video.py "${PROJECT_DIR}" --mode render
+
+      - name: Locate final MP4
+        id: locate_mp4
+        env:
+          PROJECT_DIR: ${{ steps.detect.outputs.project }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import sys
+          from pathlib import Path
+
+          project_dir = Path(os.environ["PROJECT_DIR"]).resolve()
+          out_dir = project_dir / "out"
+          if not out_dir.is_dir():
+              print(f"::error::Output directory does not exist: {out_dir}", file=sys.stderr)
+              sys.exit(1)
+
+          mp4s = [
+              p for p in out_dir.glob("*.mp4")
+              if p.is_file() and not p.name.endswith("_silent.mp4")
+          ]
+          if not mp4s:
+              found = sorted(p.name for p in out_dir.iterdir())
+              print(f"::error::No final MP4 found in {out_dir}. Found: {found}", file=sys.stderr)
+              sys.exit(1)
+
+          mp4s.sort(key=lambda p: p.stat().st_mtime, reverse=True)
+          chosen = mp4s[0]
+          rel_mp4 = chosen.relative_to(Path.cwd().resolve()).as_posix()
+          size_mb = chosen.stat().st_size / (1024 * 1024)
+          print(f"Final MP4 located: {rel_mp4} ({size_mb:.2f} MB)")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"mp4_path={rel_mp4}\n")
+          PY
+
+      - name: Upload final MP4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.detect.outputs.artifact_name }}
+          path: ${{ steps.locate_mp4.outputs.mp4_path }}
+          if-no-files-found: error

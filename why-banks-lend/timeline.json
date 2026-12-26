@@ -1,0 +1,866 @@
+{
+  "title": "Why Banks Are So Eager to Lend You Money",
+  "slug": "why_banks_lend",
+  "output_name": "why_banks_lend",
+  "output_format": "mp4",
+  "template_id": "character-story",
+  "palette_id": "midnight-amber",
+  "stage_world": "studio-clean",
+  "aspect_ratio": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_sec": 45.7258,
+  "total_frames": 1372,
+  "captions": true,
+  "caption_max_words": 3,
+  "palette": {
+    "bgDark": "#0b1020",
+    "bgLight": "#f7f2e7",
+    "ink": "#1a1625",
+    "accent1": "#fbbf24",
+    "accent2": "#38bdf8",
+    "danger": "#fb7185",
+    "mint": "#34d399"
+  },
+  "assets": {},
+  "beats": [
+    {
+      "id": "B1",
+      "style": "character-acting",
+      "shot_size": "close_up",
+      "character_side": "center",
+      "headline_text": "WHY BANKS LEND",
+      "emphasis_word": "eager",
+      "comprehension_goal": "Hook viewer immediately on the curiosity gap behind eager bank lending.",
+      "visual_metaphor": "Leo as a charismatic bank advisor leans eagerly across a sleek office desk offering a glowing gold LOAN APPROVED card with a NEED CASH? bubble.",
+      "narration": "Ever wondered why banks are so eager to lend you money?",
+      "camera": {
+        "move": "push_in",
+        "zoom_start": 1.05,
+        "zoom_end": 1.15
+      },
+      "transition": {
+        "kind": "cut"
+      },
+      "kicks": [
+        {
+          "frame": 28,
+          "amp": 8
+        }
+      ],
+      "sub_events": [
+        {
+          "at_sec": 0.35,
+          "desc": "Leo leans forward with NEED CASH? speech bubble popping in"
+        },
+        {
+          "at_sec": 1.29,
+          "desc": "Glowing LOAN APPROVED card springs upward with gold sparkles"
+        }
+      ],
+      "sfx_cues": [
+        {
+          "offset_sec": 0.35,
+          "kind": "pop",
+          "gain": 0.44
+        },
+        {
+          "offset_sec": 1.35,
+          "kind": "chime",
+          "gain": 0.45
+        }
+      ],
+      "start_frame": 0,
+      "start_sec": 0.0,
+      "end_frame": 73,
+      "end_sec": 2.4333
+    },
+    {
+      "id": "B2",
+      "style": "editorial-motion",
+      "shot_size": "macro_insert",
+      "headline_text": "HOW THEY SURVIVE",
+      "emphasis_word": "survive",
+      "comprehension_goal": "Flip the misconception from bank generosity to financial survival.",
+      "visual_metaphor": "Clean dark editorial badge BEING HELPFUL gets slashed with coral ink, giving way to a live glowing ECG pulse card labeled SURVIVAL ENGINE.",
+      "narration": "It\u2019s not to be helpful\u2014it\u2019s how they survive.",
+      "camera": {
+        "move": "pull_out",
+        "zoom_start": 1.1,
+        "zoom_end": 1.0
+      },
+      "transition": {
+        "kind": "shutter_split",
+        "duration_frames": 8
+      },
+      "sub_events": [
+        {
+          "at_sec": 0.4,
+          "desc": "BEING HELPFUL pill gets crossed out with coral strike bar"
+        },
+        {
+          "at_sec": 1.34,
+          "desc": "Live ECG SURVIVAL ENGINE waveform illuminates with headline highlight"
+        }
+      ],
+      "sfx_cues": [
+        {
+          "offset_sec": 0.45,
+          "kind": "click",
+          "gain": 0.44
+        },
+        {
+          "offset_sec": 1.35,
+          "kind": "thud",
+          "gain": 0.5
+        }
+      ],
+      "start_frame": 73,
+      "start_sec": 2.4333,
+      "end_frame": 129,
+      "end_sec": 4.3
+    },
+    {
+      "id": "B3",
+      "style": "sketch-notebook",
+      "shot_size": "medium",
+      "headline_text": "NO LOCKED VAULT",
+      "emphasis_word": "vault",
+      "comprehension_goal": "Dispel the myth that banks lock customer deposits inside a vault.",
+      "visual_metaphor": "Warm cream notebook sketch draws $1,000 DEPOSIT flowing to a steel spoked vault door that gets slashed by a giant red X.",
+      "narration": "When you deposit cash, the bank doesn\u2019t lock it in a vault.",
+      "camera": {
+        "move": "pan_right",
+        "zoom_start": 1.0,
+        "zoom_end": 1.07,
+        "pan_x_start": -16,
+        "pan_x_end": 16
+      },
+      "transition": {
+        "kind": "paper_tear",
+        "duration_frames": 9
+      },
+      "sub_events": [
+        {
+          "at_sec": 0.3,
+          "desc": "Hand-drawn $1,000 DEPOSIT node connects via arrow to steel vault door"
+        },
+        {
+          "at_sec": 2.2,
+          "desc": "Bold red hand-drawn X slashes across vault with NOT LOCKED UP! stamp"
+        }
+      ],
+      "sfx_cues": [
+        {
+          "offset_sec": 0.25,
+          "kind": "pencil",
+          "gain": 0.46
+        },
+        {
+          "offset_sec": 1.85,
+          "kind": "thud",
+          "gain": 0.46
+        }
+      ],
+      "start_frame": 129,
+      "start_sec": 4.3,
+      "end_frame": 209,
+      "end_sec": 6.9667
+    },
+    {
+      "id": "B4",
+      "style": "collage-25d",
+      "shot_size": "wide",
+      "headline_text": "IDLE CASH COSTS",
+      "emphasis_word": "costs",
+      "comprehension_goal": "Show concretely why unlent deposits drain a bank's cash flow.",
+      "visual_metaphor": "Three staggered taped torn-paper receipts stack in 2.5D parallax showing interest owed and operating costs above a draining red cost bar.",
+      "narration": "Idle money actually costs them, because they pay you interest and cover massive operating costs.",
+      "camera": {
+        "move": "pan_left",
+        "zoom_start": 1.05,
+        "zoom_end": 1.0,
+        "pan_x_start": 18,
+        "pan_x_end": -18
+      },
+      "transition": {
+        "kind": "whip_pan",
+        "duration_frames": 8,
+        "dir": "left"
+      },
+      "sub_events": [
+        {
+          "at_sec": 0.4,
+          "desc": "IDLE CASH = LOSS coral receipt slaps onto cork/dark halftone desk"
+        },
+        {
+          "at_sec": 0.75,
+          "desc": "1% Interest and Operating Costs taped ledgers cascade down"
+        },
+        {
+          "at_sec": 2.9,
+          "desc": "Red cash drain bar drops steadily across bottom frame"
+        }
+      ],
+      "sfx_cues": [
+        {
+          "offset_sec": 0.4,
+          "kind": "paper",
+          "gain": 0.44
+        },
+        {
+          "offset_sec": 1.7,
+          "kind": "click",
+          "gain": 0.44
+        },
+        {
+          "offset_sec": 2.9,
+          "kind": "thud",
+          "gain": 0.46
+        }
+      ],
+      "start_frame": 209,
+      "start_sec": 6.9667,
+      "end_frame": 313,
+      "end_sec": 10.4333
+    },
+    {
+      "id": "B5",
+      "style": "sketch-notebook",
+      "shot_size": "macro_insert",
+      "headline_text": "FRACTIONAL RESERVE SPLIT",
+      "emphasis_word": "lend",
+      "comprehension_goal": "Illustrate how banks split deposits into a small reserve and a large lending pool.",
+      "visual_metaphor": "Dark blueprint sketch splits 100% DEPOSITS into two animated flow branches: ~10% RESERVE on left and a large glowing ~90% LENT OUT block on right.",
+      "narration": "So, they keep just a small fraction on hand for daily withdrawals and lend the rest out at a much higher rate\u2014",
+      "camera": {
+        "move": "push_in",
+        "zoom_start": 1.0,
+        "zoom_end": 1.08
+      },
+      "transition": {
+        "kind": "paper_tear",
+        "duration_frames": 9
+      },
+      "sub_events": [
+        {
+          "at_sec": 0.3,
+          "desc": "100% DEPOSITS blueprint node draws with splitting arrows"
+        },
+        {
+          "at_sec": 3.03,
+          "desc": "Animated glowing dots stream 10% left and 90% right to HIGHER RATES"
+        }
+      ],
+      "sfx_cues": [
+        {
+          "offset_sec": 0.3,
+          "kind": "pencil",
+          "gain": 0.45
+        },
+        {
+          "offset_sec": 2.2,
+          "kind": "whoosh",
+          "gain": 0.46
+        }
+      ],
+      "start_frame": 313,
+      "start_sec": 10.4333,
+      "end_frame": 459,
+      "end_sec": 15.3
+    },
+    {
+      "id": "B6",
+      "style": "editorial-motion",
+      "shot_size": "medium",
+      "headline_text": "THE 7% SPREAD",
+      "emphasis_word": "spread",
+      "comprehension_goal": "Quantify the interest rate spread and origination fees clearly with visual contrast.",
+      "visual_metaphor": "Side-by-side animated vertical bars compare 1% DEPOSIT RATE vs 8% LOAN RATE with a glowing 7% SPREAD bracket and two KPI spotlight cards.",
+      "narration": "for example, charging 8% on a loan while paying you 1%. That gap, called the interest rate spread, along with loan origination fees, is their main engine for profit.",
+      "camera": {
+        "move": "pull_out",
+        "zoom_start": 1.08,
+        "zoom_end": 1.0
+      },
+      "transition": {
+        "kind": "shutter_split",
+        "duration_frames": 8
+      },
+      "sub_events": [
+        {
+          "at_sec": 0.5,
+          "desc": "8% amber loan bar rockets up alongside 1% blue deposit bar"
+        },
+        {
+          "at_sec": 3.44,
+          "desc": "Dashed bracket highlights the 7% SPREAD gap between bars"
+        },
+        {
+          "at_sec": 5.0,
+          "desc": "+7% RATE SPREAD and +FEES ORIGINATION cards lock into bottom grid"
+        }
+      ],
+      "sfx_cues": [
+        {
+          "offset_sec": 0.5,
+          "kind": "pop",
+          "gain": 0.44
+        },
+        {
+          "offset_sec": 2.4,
+          "kind": "chime",
+          "gain": 0.48
+        },
+        {
+          "offset_sec": 5.0,
+          "kind": "click",
+          "gain": 0.44
+        }
+      ],
+      "start_frame": 459,
+      "start_sec": 15.3,
+      "end_frame": 653,
+      "end_sec": 21.7667
+    },
+    {
+      "id": "B7",
+      "style": "character-acting",
+      "shot_size": "wide",
+      "character_side": "left",
+      "headline_text": "WHAT IF LENDING STOPS?",
+      "emphasis_word": "stopped",
+      "comprehension_goal": "Introduce the high-stakes counterfactual twist visually.",
+      "visual_metaphor": "At a dusk bank counter, a steel security shutter slams down flashing LENDING FROZEN as Aria jumps back in shock.",
+      "narration": "Now, what if banks stopped lending tomorrow?",
+      "camera": {
+        "move": "pan_right",
+        "zoom_start": 1.02,
+        "zoom_end": 1.1,
+        "pan_x_start": -16,
+        "pan_x_end": 14
+      },
+      "transition": {
+        "kind": "iris_wipe",
+        "duration_frames": 9,
+        "cx": 0.5,
+        "cy": 0.46
+      },
+      "kicks": [
+        {
+          "frame": 34,
+          "amp": 12
+        }
+      ],
+      "sub_events": [
+        {
+          "at_sec": 0.55,
+          "desc": "Steel bank shutter rolls downward with red beacon glow"
+        },
+        {
+          "at_sec": 0.62,
+          "desc": "LENDING FROZEN sign flashes and Aria throws hands up shocked"
+        }
+      ],
+      "sfx_cues": [
+        {
+          "offset_sec": 0.65,
+          "kind": "alarm",
+          "gain": 0.46
+        },
+        {
+          "offset_sec": 1.2,
+          "kind": "thud",
+          "gain": 0.5
+        }
+      ],
+      "start_frame": 653,
+      "start_sec": 21.7667,
+      "end_frame": 703,
+      "end_sec": 23.4333
+    },
+    {
+      "id": "B8",
+      "style": "collage-25d",
+      "shot_size": "medium",
+      "headline_text": "REAL WORLD CREDIT",
+      "emphasis_word": "payroll",
+      "comprehension_goal": "Connect lending freezes to everyday business survival beyond mortgages and car loans.",
+      "visual_metaphor": "Dimmed torn cutouts of HOME MORTGAGES and CAR LOANS sit behind two vivid hero taped cards for BUY INVENTORY and MAKE PAYROLL linked by a credit-line ribbon.",
+      "narration": "It\u2019s not just about losing home mortgages or car loans. Everyday businesses rely on short-term credit lines just to buy inventory and make payroll.",
+      "camera": {
+        "move": "push_in",
+        "zoom_start": 1.0,
+        "zoom_end": 1.08
+      },
+      "transition": {
+        "kind": "paper_tear",
+        "duration_frames": 9
+      },
+      "sub_events": [
+        {
+          "at_sec": 0.4,
+          "desc": "Mortgages and Car Loans paper cards fade slightly at top"
+        },
+        {
+          "at_sec": 4.91,
+          "desc": "BUY INVENTORY crate card pops with masking tape"
+        },
+        {
+          "at_sec": 4.2,
+          "desc": "MAKE PAYROLL card snaps in connected by SHORT-TERM CREDIT LINE ribbon"
+        }
+      ],
+      "sfx_cues": [
+        {
+          "offset_sec": 0.45,
+          "kind": "paper",
+          "gain": 0.44
+        },
+        {
+          "offset_sec": 2.6,
+          "kind": "pop",
+          "gain": 0.46
+        },
+        {
+          "offset_sec": 4.4,
+          "kind": "click",
+          "gain": 0.44
+        }
+      ],
+      "start_frame": 703,
+      "start_sec": 23.4333,
+      "end_frame": 865,
+      "end_sec": 28.8333
+    },
+    {
+      "id": "B9",
+      "style": "sketch-notebook",
+      "shot_size": "close_up",
+      "headline_text": "CREDIT DOMINO EFFECT",
+      "emphasis_word": "shut",
+      "comprehension_goal": "Trace the step-by-step chain reaction from lost credit to business shutdowns.",
+      "visual_metaphor": "Hand-drawn vertical 4-node domino flowchart escalates from green PROFITABLE COMPANY to red CREDIT LINE CUT, WORKER LAYOFFS, and FORCED SHUTDOWN.",
+      "narration": "Without that credit, even profitable companies are forced to lay off workers and shut down.",
+      "camera": {
+        "move": "pan_left",
+        "zoom_start": 1.02,
+        "zoom_end": 1.08,
+        "pan_x_start": 16,
+        "pan_x_end": -16
+      },
+      "transition": {
+        "kind": "whip_pan",
+        "duration_frames": 8,
+        "dir": "right"
+      },
+      "sub_events": [
+        {
+          "at_sec": 0.3,
+          "desc": "PROFITABLE COMPANY node draws then connects downward to CREDIT LINE CUT"
+        },
+        {
+          "at_sec": 2.9,
+          "desc": "Red domino nodes cascade into WORKER LAYOFFS and FORCED SHUTDOWN"
+        }
+      ],
+      "sfx_cues": [
+        {
+          "offset_sec": 0.3,
+          "kind": "pencil",
+          "gain": 0.45
+        },
+        {
+          "offset_sec": 2.1,
+          "kind": "thud",
+          "gain": 0.48
+        }
+      ],
+      "start_frame": 865,
+      "start_sec": 28.8333,
+      "end_frame": 969,
+      "end_sec": 32.3
+    },
+    {
+      "id": "B10",
+      "style": "editorial-motion",
+      "shot_size": "wide",
+      "headline_text": "ASSET PRICES COLLAPSE",
+      "emphasis_word": "collapse",
+      "comprehension_goal": "Show the sharp synchronized crash across real estate, autos, and broader assets.",
+      "visual_metaphor": "Dual dark-grid spline charts plunge dramatically downward for Real Estate and Auto Sales above coral drop KPI badges.",
+      "narration": "Real estate and auto sales collapse overnight, dragging down asset prices across the board.",
+      "camera": {
+        "move": "pull_out",
+        "zoom_start": 1.09,
+        "zoom_end": 1.0
+      },
+      "transition": {
+        "kind": "shutter_split",
+        "duration_frames": 8
+      },
+      "sub_events": [
+        {
+          "at_sec": 0.45,
+          "desc": "Real Estate and Auto Sales spline curves dive sharply downward"
+        },
+        {
+          "at_sec": 0.89,
+          "desc": "REAL ESTATE \u25bc and ASSET PRICES \u25bc warning badges lock in"
+        }
+      ],
+      "sfx_cues": [
+        {
+          "offset_sec": 0.55,
+          "kind": "riser",
+          "gain": 0.42
+        },
+        {
+          "offset_sec": 1.85,
+          "kind": "thud",
+          "gain": 0.52
+        }
+      ],
+      "start_frame": 969,
+      "start_sec": 32.3,
+      "end_frame": 1066,
+      "end_sec": 35.5333
+    },
+    {
+      "id": "B11",
+      "style": "collage-25d",
+      "shot_size": "macro_insert",
+      "headline_text": "2008 CREDIT CRUNCH",
+      "emphasis_word": "2008",
+      "comprehension_goal": "Anchor the abstract credit crunch in the visceral memory of the 2008 freeze.",
+      "visual_metaphor": "Icy torn newspaper clippings surround a frosted central padlock with spreading crystal cracks as a red 2008 CREDIT CRUNCH stamp slams onto the screen.",
+      "narration": "As people panic and hoard cash, spending dries up\u2014locking the entire economy in a severe credit crunch, similar to what froze global markets in 2008.",
+      "camera": {
+        "move": "push_in",
+        "zoom_start": 1.0,
+        "zoom_end": 1.08
+      },
+      "transition": {
+        "kind": "paper_tear",
+        "duration_frames": 9
+      },
+      "sub_events": [
+        {
+          "at_sec": 0.45,
+          "desc": "Panic and spending-freeze clippings appear around central padlock"
+        },
+        {
+          "at_sec": 5.28,
+          "desc": "Ice crack lines spread radially outward locking the economy"
+        },
+        {
+          "at_sec": 5.4,
+          "desc": "Archival red 2008 CREDIT CRUNCH cutout slams into center"
+        }
+      ],
+      "sfx_cues": [
+        {
+          "offset_sec": 0.5,
+          "kind": "paper",
+          "gain": 0.44
+        },
+        {
+          "offset_sec": 3.4,
+          "kind": "click",
+          "gain": 0.46
+        },
+        {
+          "offset_sec": 5.6,
+          "kind": "thud",
+          "gain": 0.52
+        }
+      ],
+      "start_frame": 1066,
+      "start_sec": 35.5333,
+      "end_frame": 1236,
+      "end_sec": 41.2
+    },
+    {
+      "id": "B12",
+      "style": "spatial-3d",
+      "shot_size": "wide",
+      "headline_text": "THE CIRCULATORY SYSTEM",
+      "emphasis_word": "circulatory",
+      "comprehension_goal": "Leave the viewer with a memorable 3D mental model of lending as economic blood flow.",
+      "visual_metaphor": "Orbiting 3D shaded blocks for BANKS, BUSINESSES, and HOUSEHOLDS pulse inside glowing golden circulation rings with money orbs flowing continuously between them.",
+      "narration": "Lending isn\u2019t just a bank\u2019s business model. It\u2019s the circulatory system keeping money moving\u2014and keeping the modern economy alive.",
+      "camera": {
+        "move": "push_in",
+        "zoom_start": 0.96,
+        "zoom_end": 1.07
+      },
+      "transition": {
+        "kind": "zoom_through",
+        "duration_frames": 10
+      },
+      "sub_events": [
+        {
+          "at_sec": 0.4,
+          "desc": "3D BANKS, BUSINESSES, and HOUSEHOLDS blocks assemble in orbit"
+        },
+        {
+          "at_sec": 1.73,
+          "desc": "Golden money-flow orbs circulate continuously through 3D ring paths"
+        }
+      ],
+      "sfx_cues": [
+        {
+          "offset_sec": 0.45,
+          "kind": "riser",
+          "gain": 0.42
+        },
+        {
+          "offset_sec": 2.4,
+          "kind": "chime",
+          "gain": 0.52
+        }
+      ],
+      "start_frame": 1236,
+      "start_sec": 41.2,
+      "end_frame": 1372,
+      "end_sec": 45.7333
+    }
+  ],
+  "sfx_events": [
+    {
+      "time": 0.35,
+      "kind": "pop",
+      "gain": 0.44,
+      "source": "B1:cue"
+    },
+    {
+      "time": 1.35,
+      "kind": "chime",
+      "gain": 0.45,
+      "source": "B1:cue"
+    },
+    {
+      "time": 2.3933,
+      "kind": "click",
+      "gain": 0.52,
+      "source": "B2:transition"
+    },
+    {
+      "time": 2.8833,
+      "kind": "click",
+      "gain": 0.44,
+      "source": "B2:cue"
+    },
+    {
+      "time": 3.7833,
+      "kind": "thud",
+      "gain": 0.5,
+      "source": "B2:cue"
+    },
+    {
+      "time": 4.26,
+      "kind": "paper",
+      "gain": 0.52,
+      "source": "B3:transition"
+    },
+    {
+      "time": 4.55,
+      "kind": "pencil",
+      "gain": 0.46,
+      "source": "B3:cue"
+    },
+    {
+      "time": 6.15,
+      "kind": "thud",
+      "gain": 0.46,
+      "source": "B3:cue"
+    },
+    {
+      "time": 6.9267,
+      "kind": "whoosh",
+      "gain": 0.52,
+      "source": "B4:transition"
+    },
+    {
+      "time": 7.366700000000001,
+      "kind": "paper",
+      "gain": 0.44,
+      "source": "B4:cue"
+    },
+    {
+      "time": 8.6667,
+      "kind": "click",
+      "gain": 0.44,
+      "source": "B4:cue"
+    },
+    {
+      "time": 9.8667,
+      "kind": "thud",
+      "gain": 0.46,
+      "source": "B4:cue"
+    },
+    {
+      "time": 10.3933,
+      "kind": "paper",
+      "gain": 0.52,
+      "source": "B5:transition"
+    },
+    {
+      "time": 10.7333,
+      "kind": "pencil",
+      "gain": 0.45,
+      "source": "B5:cue"
+    },
+    {
+      "time": 12.633299999999998,
+      "kind": "whoosh",
+      "gain": 0.46,
+      "source": "B5:cue"
+    },
+    {
+      "time": 15.260000000000002,
+      "kind": "click",
+      "gain": 0.52,
+      "source": "B6:transition"
+    },
+    {
+      "time": 15.8,
+      "kind": "pop",
+      "gain": 0.44,
+      "source": "B6:cue"
+    },
+    {
+      "time": 17.7,
+      "kind": "chime",
+      "gain": 0.48,
+      "source": "B6:cue"
+    },
+    {
+      "time": 20.3,
+      "kind": "click",
+      "gain": 0.44,
+      "source": "B6:cue"
+    },
+    {
+      "time": 21.7267,
+      "kind": "pop",
+      "gain": 0.52,
+      "source": "B7:transition"
+    },
+    {
+      "time": 22.4167,
+      "kind": "alarm",
+      "gain": 0.46,
+      "source": "B7:cue"
+    },
+    {
+      "time": 22.9667,
+      "kind": "thud",
+      "gain": 0.5,
+      "source": "B7:cue"
+    },
+    {
+      "time": 23.3933,
+      "kind": "paper",
+      "gain": 0.52,
+      "source": "B8:transition"
+    },
+    {
+      "time": 23.8833,
+      "kind": "paper",
+      "gain": 0.44,
+      "source": "B8:cue"
+    },
+    {
+      "time": 26.0333,
+      "kind": "pop",
+      "gain": 0.46,
+      "source": "B8:cue"
+    },
+    {
+      "time": 27.8333,
+      "kind": "click",
+      "gain": 0.44,
+      "source": "B8:cue"
+    },
+    {
+      "time": 28.793300000000002,
+      "kind": "whoosh",
+      "gain": 0.52,
+      "source": "B9:transition"
+    },
+    {
+      "time": 29.133300000000002,
+      "kind": "pencil",
+      "gain": 0.45,
+      "source": "B9:cue"
+    },
+    {
+      "time": 30.933300000000003,
+      "kind": "thud",
+      "gain": 0.48,
+      "source": "B9:cue"
+    },
+    {
+      "time": 32.26,
+      "kind": "click",
+      "gain": 0.52,
+      "source": "B10:transition"
+    },
+    {
+      "time": 32.849999999999994,
+      "kind": "riser",
+      "gain": 0.42,
+      "source": "B10:cue"
+    },
+    {
+      "time": 34.15,
+      "kind": "thud",
+      "gain": 0.52,
+      "source": "B10:cue"
+    },
+    {
+      "time": 35.4933,
+      "kind": "paper",
+      "gain": 0.52,
+      "source": "B11:transition"
+    },
+    {
+      "time": 36.0333,
+      "kind": "paper",
+      "gain": 0.44,
+      "source": "B11:cue"
+    },
+    {
+      "time": 38.933299999999996,
+      "kind": "click",
+      "gain": 0.46,
+      "source": "B11:cue"
+    },
+    {
+      "time": 41.1333,
+      "kind": "thud",
+      "gain": 0.52,
+      "source": "B11:cue"
+    },
+    {
+      "time": 41.160000000000004,
+      "kind": "whoosh",
+      "gain": 0.52,
+      "source": "B12:transition"
+    },
+    {
+      "time": 41.650000000000006,
+      "kind": "riser",
+      "gain": 0.42,
+      "source": "B12:cue"
+    },
+    {
+      "time": 43.6,
+      "kind": "chime",
+      "gain": 0.52,
+      "source": "B12:cue"
+    }
+  ]
+}

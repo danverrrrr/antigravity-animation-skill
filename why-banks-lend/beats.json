@@ -169,11 +169,11 @@
       "id": "B6",
       "style": "editorial-motion",
       "shot_size": "medium",
-      "headline_text": "THE 7% SPREAD",
-      "emphasis_word": "spread",
-      "comprehension_goal": "Quantify the interest rate spread and origination fees clearly with visual contrast.",
-      "visual_metaphor": "Side-by-side animated vertical bars compare 1% DEPOSIT RATE vs 8% LOAN RATE with a glowing 7% SPREAD bracket and two KPI spotlight cards.",
-      "narration": "for example, charging 8% on a loan while paying you 1%. That gap, called the interest rate spread, along with loan origination fees, is their main engine for profit.",
+      "headline_text": "8% LOAN VS 1%",
+      "emphasis_word": "8%",
+      "comprehension_goal": "Compare the high loan rate charged against the low deposit rate paid.",
+      "visual_metaphor": "Side-by-side animated vertical bars compare 1% DEPOSIT RATE vs 8% LOAN RATE with a glowing 7% GAP bracket.",
+      "narration": "for example, charging 8% on a loan while paying you 1%.",
       "camera": {
         "move": "pull_out",
         "zoom_start": 1.08,
@@ -184,18 +184,43 @@
         "duration_frames": 8
       },
       "sub_events": [
-        { "at_sec": 0.5, "desc": "8% amber loan bar rockets up alongside 1% blue deposit bar" },
-        { "at_sec": 2.4, "desc": "Dashed bracket highlights the 7% SPREAD gap between bars" },
-        { "at_sec": 5.0, "desc": "+7% RATE SPREAD and +FEES ORIGINATION cards lock into bottom grid" }
+        { "at_sec": 0.4, "desc": "8% amber loan bar rises sharply beside 1% blue deposit bar" },
+        { "at_sec": 1.8, "desc": "Dashed green bracket highlights the 7% GAP between rates" }
       ],
       "sfx_cues": [
-        { "offset_sec": 0.5, "kind": "pop", "gain": 0.44 },
-        { "offset_sec": 2.4, "kind": "chime", "gain": 0.48 },
-        { "offset_sec": 5.0, "kind": "click", "gain": 0.44 }
+        { "offset_sec": 0.45, "kind": "pop", "gain": 0.44 },
+        { "offset_sec": 2.0, "kind": "chime", "gain": 0.48 }
       ]
     },
     {
       "id": "B7",
+      "style": "spatial-3d",
+      "shot_size": "close_up",
+      "headline_text": "THE PROFIT ENGINE",
+      "emphasis_word": "spread",
+      "comprehension_goal": "Show how the interest rate spread plus origination fees form the bank's profit engine.",
+      "visual_metaphor": "Two orbiting 3D blocks (7% SPREAD and ORIGINATION FEES) feed down into a glowing emerald PROFIT ENGINE slab.",
+      "narration": "That gap, called the interest rate spread, along with loan origination fees, is their main engine for profit.",
+      "camera": {
+        "move": "push_in",
+        "zoom_start": 0.98,
+        "zoom_end": 1.08
+      },
+      "transition": {
+        "kind": "zoom_through",
+        "duration_frames": 10
+      },
+      "sub_events": [
+        { "at_sec": 0.4, "desc": "7% SPREAD and ORIGINATION FEES 3D slabs glide inward" },
+        { "at_sec": 2.4, "desc": "Emerald PROFIT ENGINE core illuminates with bottom headline sweep" }
+      ],
+      "sfx_cues": [
+        { "offset_sec": 0.5, "kind": "click", "gain": 0.44 },
+        { "offset_sec": 2.5, "kind": "chime", "gain": 0.48 }
+      ]
+    },
+    {
+      "id": "B8",
       "style": "character-acting",
       "shot_size": "wide",
       "character_side": "left",
@@ -230,14 +255,14 @@
       ]
     },
     {
-      "id": "B8",
+      "id": "B9",
       "style": "collage-25d",
       "shot_size": "medium",
-      "headline_text": "REAL WORLD CREDIT",
-      "emphasis_word": "payroll",
-      "comprehension_goal": "Connect lending freezes to everyday business survival beyond mortgages and car loans.",
-      "visual_metaphor": "Dimmed torn cutouts of HOME MORTGAGES and CAR LOANS sit behind two vivid hero taped cards for BUY INVENTORY and MAKE PAYROLL linked by a credit-line ribbon.",
-      "narration": "It’s not just about losing home mortgages or car loans. Everyday businesses rely on short-term credit lines just to buy inventory and make payroll.",
+      "headline_text": "MORE THAN PERSONAL LOANS",
+      "emphasis_word": "mortgages",
+      "comprehension_goal": "Show familiar personal loans before broadening the lens to the wider economy.",
+      "visual_metaphor": "Two large taped torn-paper cutouts showcase HOME MORTGAGES and CAR LOANS with a bold amber NOT JUST THESE ribbon.",
+      "narration": "It’s not just about losing home mortgages or car loans.",
       "camera": {
         "move": "push_in",
         "zoom_start": 1.0,
@@ -248,18 +273,43 @@
         "duration_frames": 9
       },
       "sub_events": [
-        { "at_sec": 0.4, "desc": "Mortgages and Car Loans paper cards fade slightly at top" },
-        { "at_sec": 2.4, "desc": "BUY INVENTORY crate card pops with masking tape" },
-        { "at_sec": 4.2, "desc": "MAKE PAYROLL card snaps in connected by SHORT-TERM CREDIT LINE ribbon" }
+        { "at_sec": 0.35, "desc": "HOME MORTGAGES house cutout slaps onto halftone collage board" },
+        { "at_sec": 1.5, "desc": "CAR LOANS cutout and NOT JUST THESE ribbon animate in" }
       ],
       "sfx_cues": [
-        { "offset_sec": 0.45, "kind": "paper", "gain": 0.44 },
-        { "offset_sec": 2.6, "kind": "pop", "gain": 0.46 },
-        { "offset_sec": 4.4, "kind": "click", "gain": 0.44 }
+        { "offset_sec": 0.4, "kind": "paper", "gain": 0.44 },
+        { "offset_sec": 1.65, "kind": "pop", "gain": 0.44 }
       ]
     },
     {
-      "id": "B9",
+      "id": "B10",
+      "style": "editorial-motion",
+      "shot_size": "macro_insert",
+      "headline_text": "BUSINESS CREDIT LINES",
+      "emphasis_word": "payroll",
+      "comprehension_goal": "Show how everyday businesses depend on short-term credit to operate.",
+      "visual_metaphor": "Sleek dark UI hub card SHORT-TERM CREDIT LINE powers flowing glowing arrows into BUY INVENTORY and MAKE PAYROLL cards.",
+      "narration": "Everyday businesses rely on short-term credit lines just to buy inventory and make payroll.",
+      "camera": {
+        "move": "pull_out",
+        "zoom_start": 1.09,
+        "zoom_end": 1.0
+      },
+      "transition": {
+        "kind": "shutter_split",
+        "duration_frames": 8
+      },
+      "sub_events": [
+        { "at_sec": 0.4, "desc": "SHORT-TERM CREDIT LINE hub locks in with animated flow arrows" },
+        { "at_sec": 2.2, "desc": "BUY INVENTORY and MAKE PAYROLL UI cards light up cleanly" }
+      ],
+      "sfx_cues": [
+        { "offset_sec": 0.45, "kind": "click", "gain": 0.44 },
+        { "offset_sec": 2.3, "kind": "pop", "gain": 0.46 }
+      ]
+    },
+    {
+      "id": "B11",
       "style": "sketch-notebook",
       "shot_size": "close_up",
       "headline_text": "CREDIT DOMINO EFFECT",
@@ -289,7 +339,7 @@
       ]
     },
     {
-      "id": "B10",
+      "id": "B12",
       "style": "editorial-motion",
       "shot_size": "wide",
       "headline_text": "ASSET PRICES COLLAPSE",
@@ -316,43 +366,98 @@
       ]
     },
     {
-      "id": "B11",
+      "id": "B13",
       "style": "collage-25d",
-      "shot_size": "macro_insert",
-      "headline_text": "2008 CREDIT CRUNCH",
-      "emphasis_word": "2008",
-      "comprehension_goal": "Anchor the abstract credit crunch in the visceral memory of the 2008 freeze.",
-      "visual_metaphor": "Icy torn newspaper clippings surround a frosted central padlock with spreading crystal cracks as a red 2008 CREDIT CRUNCH stamp slams onto the screen.",
-      "narration": "As people panic and hoard cash, spending dries up—locking the entire economy in a severe credit crunch, similar to what froze global markets in 2008.",
+      "shot_size": "medium",
+      "headline_text": "SPENDING DRIES UP",
+      "emphasis_word": "panic",
+      "comprehension_goal": "Illustrate the behavioral freeze as fear pushes households to hoard cash.",
+      "visual_metaphor": "Staggered icy torn-paper clippings PANIC & CASH HOARDING and SPENDING DRIES UP sit above a plunging consumer spending meter.",
+      "narration": "As people panic and hoard cash, spending dries up—",
       "camera": {
-        "move": "push_in",
+        "move": "pan_right",
         "zoom_start": 1.0,
-        "zoom_end": 1.08
+        "zoom_end": 1.07,
+        "pan_x_start": -16,
+        "pan_x_end": 14
       },
       "transition": {
         "kind": "paper_tear",
         "duration_frames": 9
       },
       "sub_events": [
-        { "at_sec": 0.45, "desc": "Panic and spending-freeze clippings appear around central padlock" },
-        { "at_sec": 3.2, "desc": "Ice crack lines spread radially outward locking the economy" },
-        { "at_sec": 5.4, "desc": "Archival red 2008 CREDIT CRUNCH cutout slams into center" }
+        { "at_sec": 0.35, "desc": "PANIC & CASH HOARDING and SPENDING DRIES UP clippings slap in" },
+        { "at_sec": 1.5, "desc": "Red CONSUMER SPENDING meter drops sharply toward 0%" }
       ],
       "sfx_cues": [
-        { "offset_sec": 0.5, "kind": "paper", "gain": 0.44 },
-        { "offset_sec": 3.4, "kind": "click", "gain": 0.46 },
-        { "offset_sec": 5.6, "kind": "thud", "gain": 0.52 }
+        { "offset_sec": 0.4, "kind": "paper", "gain": 0.44 },
+        { "offset_sec": 1.65, "kind": "thud", "gain": 0.46 }
       ]
     },
     {
-      "id": "B12",
+      "id": "B14",
+      "style": "sketch-notebook",
+      "shot_size": "macro_insert",
+      "headline_text": "2008 CREDIT CRUNCH",
+      "emphasis_word": "2008",
+      "comprehension_goal": "Anchor the abstract credit crunch in the visceral memory of the 2008 freeze.",
+      "visual_metaphor": "Dark icy blueprint diagram frames a frosted padlock with radiating hand-drawn cracks and a bold crimson 2008 GLOBAL CREDIT CRUNCH stamp.",
+      "narration": "locking the entire economy in a severe credit crunch, similar to what froze global markets in 2008.",
+      "camera": {
+        "move": "push_in",
+        "zoom_start": 1.0,
+        "zoom_end": 1.08
+      },
+      "transition": {
+        "kind": "whip_pan",
+        "duration_frames": 8,
+        "dir": "left"
+      },
+      "sub_events": [
+        { "at_sec": 0.4, "desc": "Padlock blueprint draws with radiating hand-drawn frost cracks" },
+        { "at_sec": 2.4, "desc": "Bold crimson 2008 GLOBAL CREDIT CRUNCH stamp slams into place" }
+      ],
+      "sfx_cues": [
+        { "offset_sec": 0.35, "kind": "pencil", "gain": 0.44 },
+        { "offset_sec": 2.6, "kind": "thud", "gain": 0.52 }
+      ]
+    },
+    {
+      "id": "B15",
+      "style": "editorial-motion",
+      "shot_size": "close_up",
+      "headline_text": "THE BIGGER PICTURE",
+      "emphasis_word": "model",
+      "comprehension_goal": "Reframe lending from a narrow bank profit strategy into an essential economic force.",
+      "visual_metaphor": "Clean dark editorial card BANK BUSINESS MODEL gets struck lightly with amber/coral while SO MUCH BIGGER → illuminates underneath.",
+      "narration": "Lending isn’t just a bank’s business model.",
+      "camera": {
+        "move": "pull_out",
+        "zoom_start": 1.09,
+        "zoom_end": 1.0
+      },
+      "transition": {
+        "kind": "shutter_split",
+        "duration_frames": 8
+      },
+      "sub_events": [
+        { "at_sec": 0.35, "desc": "BANK BUSINESS MODEL pill appears with subtle strike-through" },
+        { "at_sec": 1.35, "desc": "SO MUCH BIGGER → badge glows with highlighted headline" }
+      ],
+      "sfx_cues": [
+        { "offset_sec": 0.4, "kind": "click", "gain": 0.44 },
+        { "offset_sec": 1.45, "kind": "riser", "gain": 0.4 }
+      ]
+    },
+    {
+      "id": "B16",
       "style": "spatial-3d",
       "shot_size": "wide",
       "headline_text": "THE CIRCULATORY SYSTEM",
       "emphasis_word": "circulatory",
       "comprehension_goal": "Leave the viewer with a memorable 3D mental model of lending as economic blood flow.",
       "visual_metaphor": "Orbiting 3D shaded blocks for BANKS, BUSINESSES, and HOUSEHOLDS pulse inside glowing golden circulation rings with money orbs flowing continuously between them.",
-      "narration": "Lending isn’t just a bank’s business model. It’s the circulatory system keeping money moving—and keeping the modern economy alive.",
+      "narration": "It’s the circulatory system keeping money moving—and keeping the modern economy alive.",
       "camera": {
         "move": "push_in",
         "zoom_start": 0.96,

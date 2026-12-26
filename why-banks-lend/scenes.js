@@ -52,12 +52,16 @@ export function renderBeat(sc) {
     case 'B4': renderB4IdleCashCollage(sc); break;
     case 'B5': renderB5ReserveBlueprint(sc); break;
     case 'B6': renderB6SpreadBars(sc); break;
-    case 'B7': renderB7LendingStops(sc); break;
-    case 'B8': renderB8RealWorldCollage(sc); break;
-    case 'B9': renderB9DominoSketch(sc); break;
-    case 'B10': renderB10MarketCollapse(sc); break;
-    case 'B11': renderB11CreditCrunch2008(sc); break;
-    case 'B12': renderB12Circulatory3D(sc); break;
+    case 'B7': renderB7ProfitEngine3D(sc); break;
+    case 'B8': renderB7LendingStops(sc); break;
+    case 'B9': renderB9ConsumerLoansCollage(sc); break;
+    case 'B10': renderB10BusinessCreditUI(sc); break;
+    case 'B11': renderB9DominoSketch(sc); break;
+    case 'B12': renderB10MarketCollapse(sc); break;
+    case 'B13': renderB13PanicHoardingCollage(sc); break;
+    case 'B14': renderB14CreditCrunch2008(sc); break;
+    case 'B15': renderB15NotJustModel(sc); break;
+    case 'B16': renderB12Circulatory3D(sc); break;
     default: renderB1AdvisorHook(sc);
   }
   drawVignette(ctx, w, h, 0.24);
@@ -752,10 +756,10 @@ function renderB6SpreadBars(sc) {
   camRig.applyParallax(ctx, cam, 1.0);
   drawEditorialBackdrop(ctx, w, h, globalT, { bg: palette.bgDark || '#0b1020', accent: palette.accent1 || '#fbbf24' });
 
-  const spreadCue = clock.cueProgress(globalFrame, 'spread', { beatId: beat.id, leadFrames: 2, durFrames: 16 });
-  drawHighlightedHeadline(ctx, 'INTEREST RATE SPREAD', w * 0.5, 235, Math.max(spreadCue, clamp((localT - 0.8) / 0.7)), {
-    fontSize: 54,
-    highlightWord: 'SPREAD',
+  const rateCue = clock.cueProgress(globalFrame, '8%', { beatId: beat.id, leadFrames: 2, durFrames: 16 });
+  drawHighlightedHeadline(ctx, '8% LOAN VS 1% DEPOSIT', w * 0.5, 235, Math.max(rateCue, clamp((localT - 0.5) / 0.5)), {
+    fontSize: 50,
+    highlightWord: '8%',
     highlightColor: palette.accent1 || '#fbbf24',
   });
 
@@ -859,16 +863,11 @@ function renderB6SpreadBars(sc) {
     ctx.restore();
   }
 
-  // Two crisp KPI spotlight cards at bottom (above captions)
-  const kpi1 = clamp((localT - 1.8) / 0.55);
-  const kpi2 = clamp((localT - 2.3) / 0.55);
-  drawStatSpotlightCard(ctx, 100, 1185, 420, 210, '+7%', 'INTEREST SPREAD', kpi1, {
+  // Single crisp KPI spotlight card highlighting the 7% gap (above captions)
+  const kpi1 = clamp((localT - 1.1) / 0.5);
+  drawStatSpotlightCard(ctx, 250, 1185, 580, 215, '+7%', 'INTEREST RATE GAP', kpi1, {
     fill: '#111827',
     accent: palette.mint || '#34d399',
-  });
-  drawStatSpotlightCard(ctx, 560, 1185, 420, 210, 'FEES', 'ORIGINATION FEES', kpi2, {
-    fill: '#111827',
-    accent: palette.accent1 || '#fbbf24',
   });
 
   ctx.restore();
@@ -1506,5 +1505,598 @@ function renderB12Circulatory3D(sc) {
   });
 
   drawDustMotes(ctx, w, h, globalT, { count: 24, color: '#fef08a', alpha: 0.28 });
+  ctx.restore();
+}
+
+// ============================================================================
+// B7: Spatial-3D — Spread + Origination Fees = Bank's Profit Engine
+// ============================================================================
+function renderB7ProfitEngine3D(sc) {
+  const { ctx, w, h, globalFrame, globalT, beatState, cam, camRig, clock, palette } = sc;
+  const { beat, localT } = beatState;
+
+  ctx.save();
+  camRig.applyParallax(ctx, cam, 1.0);
+  drawCosmosStage(ctx, w, h, globalT, {
+    skyTop: '#060a18',
+    skyBot: '#101c34',
+    accent: palette.mint || '#34d399',
+    gold: palette.accent1 || '#fbbf24',
+    horizonY: h * 0.68,
+  });
+
+  drawSafeTopBanner(ctx, w, 'PROFIT ENGINE', 'INTEREST SPREAD + FEES', clamp(localT / 0.45), {
+    y: 235,
+    accent: palette.accent1 || '#fbbf24',
+    fontSize: 54,
+  });
+
+  const spreadCue = clock.cueProgress(globalFrame, 'spread', { beatId: beat.id, leadFrames: 2, durFrames: 16 });
+  const merge = Math.max(EASING.settleSoft(clamp((localT - 0.35) / 1.1)), spreadCue);
+  const cam3d = {
+    x: 0,
+    y: 10,
+    z: -700,
+    yawDeg: -14 + Math.sin(localT * 0.75) * 12,
+    pitchDeg: 20,
+  };
+
+  // Flowing beams feeding from top slabs into bottom emerald PROFIT ENGINE
+  const spreadPos = { x: lerp(-215, -155, merge), y: lerp(-155, -125, merge), z: 0 };
+  const feesPos = { x: lerp(215, 155, merge), y: lerp(-155, -125, merge), z: 0 };
+  const enginePos = { x: 0, y: 145, z: 0 };
+
+  const pSpread = project3D({ x: spreadPos.x, y: spreadPos.y + 50, z: 0 }, cam3d, w, h, 860);
+  const pFees = project3D({ x: feesPos.x, y: feesPos.y + 50, z: 0 }, cam3d, w, h, 860);
+  const pEng = project3D({ x: 0, y: enginePos.y - 45, z: 0 }, cam3d, w, h, 860);
+
+  ctx.save();
+  [
+    { from: pSpread, color: palette.accent1 || '#fbbf24' },
+    { from: pFees, color: palette.accent2 || '#38bdf8' },
+  ].forEach((beam, bi) => {
+    ctx.strokeStyle = colorWithAlpha(beam.color, 0.55);
+    ctx.lineWidth = 6;
+    ctx.setLineDash([12, 10]);
+    ctx.beginPath();
+    ctx.moveTo(beam.from.x, beam.from.y);
+    ctx.lineTo(pEng.x, pEng.y);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    for (let k = 0; k < 3; k++) {
+      const u = (localT * 0.95 + k * 0.33 + bi * 0.16) % 1;
+      const fx = lerp(beam.from.x, pEng.x, u);
+      const fy = lerp(beam.from.y, pEng.y, u);
+      ctx.fillStyle = beam.color;
+      ctx.beginPath();
+      ctx.arc(fx, fy, 10, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  });
+  ctx.restore();
+
+  // Base emerald PROFIT ENGINE slab
+  drawBox3D(ctx, enginePos, { w: 340, h: 105, d: 210 }, { x: 0, y: Math.sin(localT * 0.8) * 14 }, cam3d, w, h, {
+    color: '#10b981',
+    stroke: 'rgba(255,255,255,0.45)',
+    lineWidth: 2,
+  });
+
+  // Upper feeding slabs
+  drawBox3D(ctx, spreadPos, { w: 185, h: 110, d: 150 }, { x: 0, y: localT * 18 }, cam3d, w, h, {
+    color: '#f59e0b',
+    stroke: 'rgba(255,255,255,0.45)',
+    lineWidth: 2,
+  });
+  drawBox3D(ctx, feesPos, { w: 185, h: 110, d: 150 }, { x: 0, y: -localT * 18 }, cam3d, w, h, {
+    color: '#38bdf8',
+    stroke: 'rgba(255,255,255,0.45)',
+    lineWidth: 2,
+  });
+
+  // Clean lifted 3D pill labels
+  [
+    { pt: { x: spreadPos.x, y: spreadPos.y - 108, z: 0 }, text: '7% SPREAD', color: '#fbbf24', w: 205 },
+    { pt: { x: feesPos.x, y: feesPos.y - 108, z: 0 }, text: 'LOAN FEES', color: '#38bdf8', w: 205 },
+    { pt: { x: 0, y: enginePos.y + 108, z: 0 }, text: 'PROFIT ENGINE', color: '#34d399', w: 255 },
+  ].forEach((lb) => {
+    const p = project3D(lb.pt, cam3d, w, h, 860);
+    drawRoundedBox(ctx, p.x - lb.w * 0.5, p.y - 25, lb.w, 50, 25, {
+      fill: 'rgba(15,23,42,0.92)',
+      stroke: lb.color,
+      lineWidth: 2.5,
+    });
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = `900 22px ${FONT_UI}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(lb.text, p.x, p.y + 1);
+  });
+
+  drawHighlightedHeadline(ctx, 'MAIN ENGINE FOR PROFIT', w * 0.5, 1410, Math.max(spreadCue, clamp((localT - 0.85) / 0.5)), {
+    fontSize: 48,
+    highlightWord: 'PROFIT',
+    highlightColor: palette.accent1 || '#fbbf24',
+  });
+
+  drawDustMotes(ctx, w, h, globalT, { count: 20, color: '#fef08a', alpha: 0.22 });
+  ctx.restore();
+}
+
+// ============================================================================
+// B9: Collage-25D — Familiar Consumer Loans (Mortgages & Car Loans)
+// ============================================================================
+function renderB9ConsumerLoansCollage(sc) {
+  const { ctx, w, h, globalT, beatState, cam, camRig, palette } = sc;
+  const { localT } = beatState;
+
+  ctx.save();
+  camRig.applyParallax(ctx, cam, 0.8);
+  drawCollageBackdrop(ctx, w, h, { bg: '#181a20', halftoneAlpha: 0.12 });
+  ctx.restore();
+
+  drawSafeTopBanner(ctx, w, 'NOT JUST PERSONAL LOANS', 'FAMILIAR EXAMPLES', clamp(localT / 0.45), {
+    y: 230,
+    accent: palette.accent1 || '#fbbf24',
+    fontSize: 48,
+  });
+
+  // Card 1: HOME MORTGAGES
+  const c1U = clamp(localT / 0.5);
+  const c1Sp = spring(c1U * 0.82, SPRING_PRESETS.bouncy);
+  ctx.save();
+  camRig.applyParallax(ctx, cam, 1.04);
+  ctx.translate(w * 0.5, 585 + (1 - c1U) * 70);
+  ctx.scale(lerp(0.8, 1, c1Sp), lerp(0.8, 1, c1Sp));
+  drawTornPaperCard(ctx, -370, -175, 740, 350, { fill: '#fef3c7', rotDeg: -2.0, seed: 501, tape: true });
+
+  // Drawn house icon on left side
+  ctx.save();
+  ctx.translate(-210, 10);
+  ctx.fillStyle = '#d97706';
+  ctx.beginPath();
+  ctx.moveTo(-88, -10);
+  ctx.lineTo(0, -82);
+  ctx.lineTo(88, -10);
+  ctx.closePath();
+  ctx.fill();
+  drawRoundedBox(ctx, -64, -14, 128, 96, 8, { fill: '#fffbeb', stroke: '#78350f', lineWidth: 5 });
+  drawRoundedBox(ctx, -18, 22, 36, 60, 4, { fill: '#b45309' });
+  ctx.restore();
+
+  drawCardText(ctx, 110, -24, -2.0, ['HOME'], { color: '#78350f', fontSize: 54 });
+  drawCardText(ctx, 110, 40, -2.0, ['MORTGAGES'], { color: '#1c1917', fontSize: 46 });
+  ctx.restore();
+
+  // Card 2: CAR LOANS
+  const c2U = clamp((localT - 0.35) / 0.5);
+  if (c2U > 0) {
+    const c2Sp = spring(c2U * 0.82, SPRING_PRESETS.bouncy);
+    ctx.save();
+    camRig.applyParallax(ctx, cam, 1.1);
+    ctx.translate(w * 0.5, 1005 + (1 - c2U) * 70);
+    ctx.scale(lerp(0.8, 1, c2Sp), lerp(0.8, 1, c2Sp));
+    drawTornPaperCard(ctx, -370, -175, 740, 350, { fill: '#dbeafe', rotDeg: 2.0, seed: 502, tape: true });
+
+    // Drawn clean car icon on left side
+    ctx.save();
+    ctx.translate(-205, 22);
+    drawRoundedBox(ctx, -105, -24, 210, 56, 16, { fill: '#0284c7', stroke: '#0c4a6e', lineWidth: 5 });
+    ctx.fillStyle = '#38bdf8';
+    ctx.beginPath();
+    ctx.moveTo(-66, -24);
+    ctx.lineTo(-34, -74);
+    ctx.lineTo(42, -74);
+    ctx.lineTo(74, -24);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = '#0c4a6e';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    [-58, 58].forEach((wx) => {
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.arc(wx, 34, 26, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#cbd5e1';
+      ctx.beginPath();
+      ctx.arc(wx, 34, 11, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.restore();
+
+    drawCardText(ctx, 115, -22, 2.0, ['CAR'], { color: '#0c4a6e', fontSize: 54 });
+    drawCardText(ctx, 115, 42, 2.0, ['LOANS'], { color: '#0f172a', fontSize: 50 });
+    ctx.restore();
+  }
+
+  // Bottom amber transition ribbon
+  const ribP = clamp((localT - 0.85) / 0.45);
+  if (ribP > 0) {
+    ctx.save();
+    ctx.globalAlpha = ribP;
+    drawRoundedBox(ctx, 215, 1300, 650, 76, 38, {
+      fill: palette.accent1 || '#fbbf24',
+      shadow: { blur: 24, dy: 8, color: 'rgba(251,191,36,0.35)' },
+    });
+    ctx.fillStyle = '#0f172a';
+    ctx.font = `900 32px ${FONT_UI}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('IT GOES MUCH DEEPER →', w * 0.5, 1338);
+    ctx.restore();
+  }
+
+  drawDustMotes(ctx, w, h, globalT, { count: 14, color: '#fde68a', alpha: 0.16 });
+  ctx.restore();
+}
+
+// ============================================================================
+// B10: Editorial Motion — Business Credit Lines Powering Inventory & Payroll
+// ============================================================================
+function renderB10BusinessCreditUI(sc) {
+  const { ctx, w, h, globalFrame, globalT, beatState, cam, camRig, clock, palette } = sc;
+  const { beat, localT } = beatState;
+
+  ctx.save();
+  camRig.applyParallax(ctx, cam, 1.0);
+  drawEditorialBackdrop(ctx, w, h, globalT, { bg: palette.bgDark || '#0b1020', accent: palette.accent2 || '#38bdf8' });
+
+  drawSafeTopBanner(ctx, w, 'EVERYDAY BUSINESSES', 'HOW THEY STAY OPEN', clamp(localT / 0.45), {
+    y: 230,
+    accent: palette.accent2 || '#38bdf8',
+    fontSize: 50,
+  });
+
+  // Top hub card: SHORT-TERM CREDIT LINE
+  const hubP = spring(clamp(localT / 0.5) * 0.8, SPRING_PRESETS.snappy);
+  ctx.save();
+  ctx.translate(w * 0.5, 505);
+  ctx.scale(lerp(0.84, 1, hubP), lerp(0.84, 1, hubP));
+  drawRoundedBox(ctx, -405, -108, 810, 216, 26, {
+    fill: '#131d33',
+    stroke: palette.accent1 || '#fbbf24',
+    lineWidth: 4.5,
+    shadow: { blur: 36, dy: 12, color: 'rgba(251,191,36,0.22)' },
+  });
+  ctx.fillStyle = palette.accent1 || '#fbbf24';
+  ctx.font = `800 24px ${FONT_UI}`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('● ACTIVE LIFELINE', 0, -48);
+  ctx.fillStyle = '#f8fafc';
+  ctx.font = `900 44px ${FONT_UI}`;
+  ctx.fillText('SHORT-TERM CREDIT LINE', 0, 12);
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = `700 24px ${FONT_UI}`;
+  ctx.fillText('WORKING CAPITAL ON DEMAND', 0, 66);
+  ctx.restore();
+
+  // Flowing arrows fanning down to Inventory and Payroll
+  const arrP = clamp((localT - 0.35) / 0.55);
+  drawRoughArrow(ctx, 390, 628, 300, 792, { stroke: palette.accent1 || '#fbbf24', lineWidth: 6, progress: arrP, seed: 601 });
+  drawRoughArrow(ctx, 690, 628, 780, 792, { stroke: palette.mint || '#34d399', lineWidth: 6, progress: arrP, seed: 602 });
+  if (arrP > 0.35) {
+    const du = (localT * 0.9) % 1;
+    ctx.fillStyle = '#fbbf24';
+    ctx.beginPath();
+    ctx.arc(lerp(390, 300, du), lerp(628, 792, du), 10, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#34d399';
+    ctx.beginPath();
+    ctx.arc(lerp(690, 780, du), lerp(628, 792, du), 10, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Left card: BUY INVENTORY
+  const invP = spring(clamp((localT - 0.55) / 0.5) * 0.82, SPRING_PRESETS.snappy);
+  ctx.save();
+  ctx.translate(300, 1055);
+  ctx.scale(lerp(0.84, 1, invP), lerp(0.84, 1, invP));
+  drawRoundedBox(ctx, -205, -225, 410, 450, 24, {
+    fill: '#1e1912',
+    stroke: palette.accent1 || '#fbbf24',
+    lineWidth: 4,
+    shadow: { blur: 28, dy: 12, color: 'rgba(0,0,0,0.4)' },
+  });
+  drawRoundedBox(ctx, -90, -140, 84, 78, 10, { fill: '#d97706', stroke: '#fde68a', lineWidth: 3 });
+  drawRoundedBox(ctx, 6, -140, 84, 78, 10, { fill: '#f59e0b', stroke: '#fde68a', lineWidth: 3 });
+  drawRoundedBox(ctx, -42, -56, 84, 78, 10, { fill: '#b45309', stroke: '#fde68a', lineWidth: 3 });
+  ctx.fillStyle = '#fef3c7';
+  ctx.font = `900 40px ${FONT_UI}`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('BUY', 0, 88);
+  ctx.fillText('INVENTORY', 0, 136);
+  ctx.fillStyle = '#fbbf24';
+  ctx.font = `800 20px ${FONT_UI}`;
+  ctx.fillText('STOCK & SUPPLIES', 0, 184);
+  ctx.restore();
+
+  // Right card: MAKE PAYROLL
+  const payCue = clock.cueProgress(globalFrame, 'payroll', { beatId: beat.id, leadFrames: 2, durFrames: 14 });
+  const payP = spring(Math.max(payCue, clamp((localT - 0.85) / 0.5)) * 0.82, SPRING_PRESETS.snappy);
+  ctx.save();
+  ctx.translate(780, 1055);
+  ctx.scale(lerp(0.84, 1, payP), lerp(0.84, 1, payP));
+  drawRoundedBox(ctx, -205, -225, 410, 450, 24, {
+    fill: '#0e241f',
+    stroke: palette.mint || '#34d399',
+    lineWidth: 4,
+    shadow: { blur: 28, dy: 12, color: 'rgba(0,0,0,0.4)' },
+  });
+  drawRoundedBox(ctx, -118, -125, 236, 128, 14, { fill: '#064e3b', stroke: '#6ee7b7', lineWidth: 3.5 });
+  ctx.fillStyle = '#34d399';
+  ctx.font = `900 46px ${FONT_UI}`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('$$$', 0, -68);
+  ctx.fillStyle = '#6ee7b7';
+  ctx.fillRect(-78, -24, 156, 8);
+  ctx.fillStyle = '#ecfdf5';
+  ctx.font = `900 40px ${FONT_UI}`;
+  ctx.fillText('MAKE', 0, 88);
+  ctx.fillText('PAYROLL', 0, 136);
+  ctx.fillStyle = '#34d399';
+  ctx.font = `800 20px ${FONT_UI}`;
+  ctx.fillText('WORKER SALARIES', 0, 184);
+  ctx.restore();
+
+  drawHighlightedHeadline(ctx, 'NO CREDIT = NO OPERATIONS', w * 0.5, 1410, clamp((localT - 1.2) / 0.5), {
+    fontSize: 44,
+    highlightWord: 'NO',
+    highlightColor: palette.danger || '#fb7185',
+    highlightTextColor: '#ffffff',
+  });
+
+  drawDustMotes(ctx, w, h, globalT, { count: 16, color: '#38bdf8', alpha: 0.16 });
+  ctx.restore();
+}
+
+// ============================================================================
+// B13: Collage-25D — Panic, Cash Hoarding & Spending Dries Up
+// ============================================================================
+function renderB13PanicHoardingCollage(sc) {
+  const { ctx, w, h, globalT, beatState, cam, camRig, palette } = sc;
+  const { localT } = beatState;
+
+  ctx.save();
+  camRig.applyParallax(ctx, cam, 0.8);
+  drawCollageBackdrop(ctx, w, h, { bg: '#101827', halftoneAlpha: 0.14 });
+  ctx.restore();
+
+  drawSafeTopBanner(ctx, w, 'FEAR TAKES OVER', 'PSYCHOLOGICAL FREEZE', clamp(localT / 0.45), {
+    y: 230,
+    accent: palette.accent2 || '#38bdf8',
+    fontSize: 50,
+  });
+
+  // Top clipping: PANIC & CASH HOARDING
+  const c1U = clamp(localT / 0.5);
+  ctx.save();
+  camRig.applyParallax(ctx, cam, 0.96);
+  ctx.translate(w * 0.5, 515 + (1 - c1U) * -40);
+  drawTornPaperCard(ctx, -395, -135, 790, 270, { fill: '#dbeafe', rotDeg: -2.4, seed: 701, tape: true });
+  drawCardText(ctx, 0, -24, -2.4, ['PANIC & CASH HOARDING'], { color: '#0f172a', fontSize: 44 });
+  drawCardText(ctx, 0, 42, -2.4, ['EVERYONE HOLDS BACK MONEY'], { color: '#1e3a8a', fontSize: 24, weight: '800' });
+  ctx.restore();
+
+  // Middle clipping: SPENDING DRIES UP
+  const c2U = clamp((localT - 0.4) / 0.5);
+  if (c2U > 0) {
+    ctx.save();
+    camRig.applyParallax(ctx, cam, 1.06);
+    ctx.translate(w * 0.5, 845 + (1 - c2U) * 50);
+    drawTornPaperCard(ctx, -395, -125, 790, 250, { fill: '#ffe4e6', rotDeg: 2.2, seed: 702, tape: true });
+    drawCardText(ctx, 0, -20, 2.2, ['SPENDING DRIES UP'], { color: '#881337', fontSize: 46 });
+    drawCardText(ctx, 0, 42, 2.2, ['DEMAND FALLS OFF A CLIFF'], { color: '#9f1239', fontSize: 24, weight: '800' });
+    ctx.restore();
+  }
+
+  // Consumer spending gauge plunging toward 0%
+  const drain = EASING.entranceSharp(clamp((localT - 0.65) / 1.4));
+  const pct = Math.round(lerp(100, 8, drain));
+  ctx.save();
+  camRig.applyParallax(ctx, cam, 1.0);
+  drawRoundedBox(ctx, 115, 1130, 850, 210, 24, {
+    fill: 'rgba(15, 23, 42, 0.92)',
+    stroke: palette.danger || '#fb7185',
+    lineWidth: 4,
+  });
+  ctx.fillStyle = '#f8fafc';
+  ctx.font = `900 30px ${FONT_UI}`;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('CONSUMER SPENDING', 155, 1192);
+  ctx.fillStyle = palette.danger || '#fb7185';
+  ctx.textAlign = 'right';
+  ctx.font = `900 42px ${FONT_UI}`;
+  ctx.fillText(`${pct}%`, 925, 1192);
+
+  drawRoundedBox(ctx, 155, 1244, 770, 50, 25, { fill: '#1e293b' });
+  drawRoundedBox(ctx, 155, 1244, Math.max(48, 770 * (pct / 100)), 50, 25, {
+    fill: palette.danger || '#fb7185',
+  });
+  ctx.restore();
+
+  drawDustMotes(ctx, w, h, globalT, { count: 18, color: '#bae6fd', alpha: 0.22 });
+  ctx.restore();
+}
+
+// ============================================================================
+// B14: Sketch-Notebook (Icy Blueprint) — Severe Credit Crunch & 2008 Freeze
+// ============================================================================
+function renderB14CreditCrunch2008(sc) {
+  const { ctx, w, h, globalFrame, globalT, beatState, cam, camRig, clock } = sc;
+  const { beat, localT } = beatState;
+
+  ctx.save();
+  camRig.applyParallax(ctx, cam, 1.0);
+  drawNotebookBackdrop(ctx, w, h, {
+    paper: '#0f1724',
+    grid: 'rgba(56,189,248,0.12)',
+    margin: 'rgba(186,230,253,0.28)',
+  });
+
+  ctx.fillStyle = '#bae6fd';
+  ctx.font = `900 42px monospace`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('GLOBAL MARKET FREEZE', w * 0.5, 225);
+
+  // Hand-drawn radiating frost cracks
+  const lockX = w * 0.5;
+  const lockY = 670;
+  const crackP = clamp((localT - 0.35) / 0.85);
+  if (crackP > 0) {
+    for (let i = 0; i < 10; i++) {
+      const a = (i / 10) * Math.PI * 2 + 0.15;
+      const len = (210 + seededRnd(88, i) * 145) * EASING.entranceSharp(crackP);
+      drawRoughLine(ctx, lockX, lockY, lockX + Math.cos(a) * len, lockY + Math.sin(a) * len, {
+        stroke: '#bae6fd',
+        lineWidth: 4,
+        roughness: 2.0,
+        progress: crackP,
+        seed: 810 + i,
+      });
+    }
+  }
+
+  // Hand-drawn frosted padlock diagram
+  drawRoughEllipse(ctx, lockX, lockY - 70, 148, 148, {
+    stroke: '#e0f2fe',
+    lineWidth: 18,
+    seed: 830,
+    progress: clamp(localT / 0.55),
+  });
+  drawRoughRect(ctx, lockX - 125, lockY - 68, 250, 210, {
+    fill: '#0369a1',
+    stroke: '#e0f2fe',
+    lineWidth: 6,
+    seed: 831,
+    progress: clamp(localT / 0.6),
+  });
+  ctx.fillStyle = '#0c4a6e';
+  ctx.beginPath();
+  ctx.arc(lockX, lockY + 18, 26, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillRect(lockX - 11, lockY + 28, 22, 54);
+
+  ctx.fillStyle = '#e0f2fe';
+  ctx.font = `900 34px monospace`;
+  ctx.fillText('ECONOMY LOCKED', lockX, lockY + 205);
+
+  // Crimson hand-drawn 2008 CREDIT CRUNCH stamp
+  const stampCue = clock.cueProgress(globalFrame, '2008', { beatId: beat.id, leadFrames: 2, durFrames: 14 });
+  const stampP = Math.max(stampCue, clamp((localT - 1.1) / 0.55));
+  if (stampP > 0) {
+    const sp = spring(stampP * 0.85, SPRING_PRESETS.bouncy);
+    ctx.save();
+    ctx.translate(w * 0.5, 1185);
+    ctx.rotate(-0.04);
+    ctx.scale(lerp(1.38, 1, sp), lerp(1.38, 1, sp));
+    drawRoughRect(ctx, -370, -120, 740, 240, {
+      fill: '#9f1239',
+      stroke: '#fef08a',
+      lineWidth: 7,
+      seed: 840,
+      progress: 1,
+    });
+    ctx.fillStyle = '#fef08a';
+    ctx.font = `900 84px ${FONT_UI}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('2008', 0, -28);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `900 36px ${FONT_UI}`;
+    ctx.fillText('GLOBAL CREDIT CRUNCH', 0, 50);
+    ctx.restore();
+  }
+
+  drawDustMotes(ctx, w, h, globalT, { count: 22, color: '#bae6fd', alpha: 0.28 });
+  ctx.restore();
+}
+
+// ============================================================================
+// B15: Editorial Motion — "NOT JUST A BANK'S BUSINESS MODEL"
+// ============================================================================
+function renderB15NotJustModel(sc) {
+  const { ctx, w, h, globalFrame, globalT, beatState, cam, camRig, clock, palette } = sc;
+  const { beat, localT } = beatState;
+
+  ctx.save();
+  camRig.applyParallax(ctx, cam, 1.0);
+  drawEditorialBackdrop(ctx, w, h, globalT, { bg: palette.bgDark || '#0b1020', accent: palette.accent1 || '#fbbf24' });
+
+  drawSafeTopBanner(ctx, w, 'THE BIGGER PICTURE', 'RETHINKING LENDING', clamp(localT / 0.4), {
+    y: 235,
+    accent: palette.accent2 || '#38bdf8',
+    fontSize: 52,
+  });
+
+  // Card: BANK'S BUSINESS MODEL with subtle amber/coral strike-through
+  const modelCue = clock.cueProgress(globalFrame, 'model', { beatId: beat.id, leadFrames: 2, durFrames: 14 });
+  const cardP = spring(clamp(localT / 0.45) * 0.82, SPRING_PRESETS.snappy);
+  const strikeP = Math.max(modelCue, clamp((localT - 0.5) / 0.45));
+
+  ctx.save();
+  ctx.translate(w * 0.5, 640);
+  ctx.scale(lerp(0.84, 1, cardP), lerp(0.84, 1, cardP));
+  drawRoundedBox(ctx, -390, -110, 780, 220, 30, {
+    fill: '#131d33',
+    stroke: strikeP > 0.2 ? (palette.accent1 || '#fbbf24') : '#475569',
+    lineWidth: 4,
+    shadow: { blur: 32, dy: 12, color: 'rgba(0,0,0,0.45)' },
+  });
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = `800 24px ${FONT_UI}`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('COMMON VIEW', 0, -52);
+  ctx.fillStyle = strikeP > 0.4 ? '#94a3b8' : '#f8fafc';
+  ctx.font = `900 44px ${FONT_UI}`;
+  ctx.fillText("A BANK'S BUSINESS MODEL", 0, 14);
+
+  if (strikeP > 0) {
+    const sw = 620 * EASING.entranceSharp(strikeP);
+    ctx.strokeStyle = palette.danger || '#fb7185';
+    ctx.lineWidth = 10;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-310, 28);
+    ctx.lineTo(-310 + sw, lerp(28, 0, EASING.entranceSharp(strikeP)));
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Animated downward reveal badge
+  const nextP = clamp((localT - 0.7) / 0.5);
+  if (nextP > 0) {
+    const sp = spring(nextP * 0.85, SPRING_PRESETS.bouncy);
+    ctx.save();
+    ctx.translate(w * 0.5, 975);
+    ctx.scale(lerp(0.76, 1, sp), lerp(0.76, 1, sp));
+    drawRoundedBox(ctx, -310, -58, 620, 116, 58, {
+      fill: '#064e3b',
+      stroke: palette.mint || '#34d399',
+      lineWidth: 4,
+      shadow: { blur: 30, dy: 10, color: 'rgba(52,211,153,0.28)' },
+    });
+    ctx.fillStyle = palette.mint || '#34d399';
+    ctx.font = `900 38px ${FONT_UI}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('SO MUCH BIGGER →', 0, 2);
+    ctx.restore();
+  }
+
+  drawHighlightedHeadline(ctx, 'IT KEEPS MONEY MOVING', w * 0.5, 1340, clamp((localT - 0.9) / 0.5), {
+    fontSize: 50,
+    highlightWord: 'MOVING',
+    highlightColor: palette.accent1 || '#fbbf24',
+  });
+
+  drawDustMotes(ctx, w, h, globalT, { count: 16, color: '#38bdf8', alpha: 0.18 });
   ctx.restore();
 }
